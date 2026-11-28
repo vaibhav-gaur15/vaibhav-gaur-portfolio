@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ dark: localStorage.getItem('theme') === 'dark', menu: false }" :class="{ 'dark': dark }">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaibhav Gaur | Software Engineer</title>
+  <meta name="description" content="Vaibhav Gaur, Software Engineer building Java, Spring Boot and AWS microservices. Experience, projects and skills.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    .grad-text { background: linear-gradient(90deg, #4f46e5, #0ea5e9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .dot-grid { background-image: radial-gradient(rgba(79,70,229,.12) 1px, transparent 1px); background-size: 22px 22px; }
+    .dark .dot-grid { background-image: radial-gradient(rgba(148,163,184,.12) 1px, transparent 1px); }
+    @media print {
+      nav, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 antialiased">
+
+<!-- NAV -->
+<nav class="fixed inset-x-0 top-0 z-50 glass bg-white/75 dark:bg-slate-950/75 border-b border-slate-200/70 dark:border-slate-800 no-print">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#top" class="font-extrabold tracking-tight text-lg"><span class="grad-text">VG</span><span class="text-slate-500 dark:text-slate-400 font-medium"> / Vaibhav Gaur</span></a>
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+      <a href="#experience" class="hover:text-indigo-600 dark:hover:text-indigo-400">Experience</a>
+      <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400">Projects</a>
+      <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400">Skills</a>
+      <a href="#education" class="hover:text-indigo-600 dark:hover:text-indigo-400">Education</a>
+      <a href="#achievements" class="hover:text-indigo-600 dark:hover:text-indigo-400">Achievements</a>
+      <a href="#contact" class="px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500">Contact</a>
+      <button @click="dark = !dark; localStorage.setItem('theme', dark ? 'dark' : 'light')" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700" aria-label="Toggle theme">
+        <span x-show="!dark">&#9790;</span><span x-show="dark">&#9728;</span>
+      </button>
+    </div>
+    <div class="flex md:hidden items-center gap-2">
+      <button @click="dark = !dark; localStorage.setItem('theme', dark ? 'dark' : 'light')" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700" aria-label="Toggle theme">
+        <span x-show="!dark">&#9790;</span><span x-show="dark">&#9728;</span>
+      </button>
+      <button @click="menu = !menu" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+  <div x-show="menu" x-transition @click="menu = false" class="md:hidden px-5 pb-4 flex flex-col gap-3 text-sm font-medium">
+    <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="top" class="pt-16">
+
+<!-- HERO -->
+<header class="relative overflow-hidden dot-grid">
+  <div class="absolute -top-40 -right-40 w-[32rem] h-[32rem] rounded-full bg-indigo-400/20 blur-3xl"></div>
+  <div class="absolute -bottom-40 -left-40 w-[28rem] h-[28rem] rounded-full bg-sky-400/20 blur-3xl"></div>
+  <div class="relative max-w-6xl mx-auto px-5 pt-20 pb-24">
+    <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
+      <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Open to SDE I and SDE II roles
+    </span>
+    <h1 class="mt-6 text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      Vaibhav <span class="grad-text">Gaur</span>
+    </h1>
+    <p class="mt-4 text-xl md:text-2xl font-medium text-slate-600 dark:text-slate-300">Software Engineer, Java, Spring Boot and AWS</p>
+    <p class="mt-5 max-w-2xl text-slate-600 dark:text-slate-400 leading-relaxed">
+      I build high-throughput backend services and the pipelines that ship them. At Samsung R&amp;D Institute I work on privacy-focused token systems, fraud detection, load testing, and CI/CD on AWS.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="mailto:gaurvb123@gmail.com" class="px-5 py-3 rounded-xl bg-indigo-600 text-white font-semibold shadow-lg shadow-indigo-600/25 hover:bg-indigo-500">Email me</a>
+      <a href="https://www.linkedin.com/in/vaibhav-gaur-64844723a/" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold hover:border-indigo-500">LinkedIn</a>
+      <a href="https://leetcode.com/u/ngvvriCud0/" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold hover:border-indigo-500">LeetCode</a>
+    </div>
+    <dl class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-5">
+        <dt class="text-xs uppercase tracking-wider text-slate-500">Token throughput</dt><dd class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">10k+ <span class="text-sm font-medium text-slate-500">OTTs/hour</span></dd>
+      </div>
+      <div class="rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-5">
+        <dt class="text-xs uppercase tracking-wider text-slate-500">Fraud detection</dt><dd class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">+45% <span class="text-sm font-medium text-slate-500">accuracy</span></dd>
+      </div>
+      <div class="rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-5">
+        <dt class="text-xs uppercase tracking-wider text-slate-500">Service tuning</dt><dd class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">340+ <span class="text-sm font-medium text-slate-500">req/s per server</span></dd>
+      </div>
+      <div class="rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-5">
+        <dt class="text-xs uppercase tracking-wider text-slate-500">Load testing</dt><dd class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">1,000 <span class="text-sm font-medium text-slate-500">virtual users (k6)</span></dd>
+      </div>
+    </dl>
+  </div>
+</header>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="py-20 max-w-6xl mx-auto px-5">
+  <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Experience</p>
+  <h2 class="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Where I've worked</h2>
+
+  <div class="mt-12 relative border-l-2 border-indigo-200 dark:border-indigo-900 pl-8 space-y-14">
+
+    <!-- Samsung -->
+    <article class="relative">
+      <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-indigo-600 ring-4 ring-indigo-100 dark:ring-indigo-950"></span>
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Software Engineer, Samsung R&amp;D Institute</h3>
+        <span class="text-sm font-medium text-slate-500">Jul 2024 to Present &middot; Noida, India</span>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-5">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <h4 class="font-semibold text-slate-900 dark:text-white">Cloud-based anonymous inferencing</h4>
+          <p class="text-xs text-slate-500 mt-1">Java &middot; Spring Boot &middot; AWS &middot; k6</p>
+          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400 list-disc pl-5">
+            <li>Engineered a Privacy Pass-inspired system issuing 10k+ OTTs per hour via a Blind Sign scheme, to protect user privacy.</li>
+            <li>Developed a Java-based fraud detection system that improved accuracy by 45% and cut false positives by 30%.</li>
+            <li>Hardened token issuance with key rotation and rate limiting, and balanced load across 5+ endpoints.</li>
+            <li>Benchmarked and tuned 4 core microservices to handle 340+ requests per second per server on 4-core hardware.</li>
+            <li>Load-tested the end-to-end token flow (4 token calls and 1 inference call) with k6, using stepped ramps up to 1,000 virtual users, each requesting 10 tokens per call.</li>
+            <li>Found that token issuance processed a request's tokens sequentially, with one blind signer at a time; parallelized it, redacted logs that could expose request data, and reduced JSON parsing overhead.</li>
+          </ul>
+        </div>
+
+        <div class="space-y-5">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+            <h4 class="font-semibold text-slate-900 dark:text-white">DevOps and delivery</h4>
+            <p class="text-xs text-slate-500 mt-1">GitHub Actions &middot; Docker &middot; AWS (SPC platform)</p>
+            <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400 list-disc pl-5">
+              <li>Built GitHub Actions CI/CD pipelines (build, test, upload to BART, deploy to dev, promotion to higher environments) on SPC, an AWS-based platform.</li>
+              <li>Wrote the Dockerfile for a monitoring prober service that sends synthetic calls to other services to check their health.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+            <h4 class="font-semibold text-slate-900 dark:text-white">Visual LLM Guardrail Orchestrator</h4>
+            <p class="text-xs text-slate-500 mt-1">React Flow &middot; Python &middot; Node.js</p>
+            <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400 list-disc pl-5">
+              <li>Built a no-code guardrail builder with React Flow to design complex, multi-tier agentic workflows visually.</li>
+              <li>Engineered a Node.js backend that validates pipeline graphs and exposes them through OpenAI-compatible chat/completions APIs.</li>
+              <li>Added non-LLM PII and abuse filter nodes to avoid costly model calls and reduce latency.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Jio -->
+    <article class="relative">
+      <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-slate-400 ring-4 ring-slate-100 dark:ring-slate-900"></span>
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Software Development Intern, Jio Platforms Limited</h3>
+        <span class="text-sm font-medium text-slate-500">May 2023 to Jul 2023 &middot; Bangalore, India</span>
+      </div>
+      <div class="mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+        <p class="text-xs text-slate-500">E-commerce backend optimization &middot; Java &middot; Spring Boot</p>
+        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400 list-disc pl-5">
+          <li>Streamlined order return tracking by developing Java and Spring Boot APIs, cutting processing time by 20%.</li>
+          <li>Refactored service logic with clean architecture, decreasing response times by 15%.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+  <div class="max-w-6xl mx-auto px-5">
+    <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Projects</p>
+    <h2 class="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Side projects</h2>
+
+    <div class="mt-12 grid md:grid-cols-2 gap-6">
+      <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-7 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 transition">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 mb-5"></div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Social Media Platform</h3>
+        <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 list-disc pl-5">
+          <li>Implemented real-time chat and notifications using WebSockets, cutting server polling by 90% and boosting user interaction.</li>
+          <li>Used AWS S3 for scalable user media storage, with high availability and fast content delivery.</li>
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">ReactJS</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Node.js</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">MongoDB</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">AWS</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">WebSockets</span>
+        </div>
+      </article>
+
+      <article class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-7 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 transition">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 mb-5"></div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">E-Commerce Microservice Backend</h3>
+        <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 list-disc pl-5">
+          <li>Used Kafka for asynchronous communication between services, for high throughput and fault tolerance.</li>
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Java</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Spring Boot</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Kafka</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-20 max-w-6xl mx-auto px-5">
+  <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Skills</p>
+  <h2 class="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Tools I use</h2>
+  <div class="mt-10 grid md:grid-cols-2 gap-6">
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+      <h3 class="font-semibold text-slate-900 dark:text-white">Languages</h3>
+      <div class="mt-4 flex flex-wrap gap-2 text-sm">
+        <span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">Java</span>
+        <span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">Python</span>
+        <span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">C++</span>
+        <span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">C</span>
+      </div>
+      <h3 class="mt-7 font-semibold text-slate-900 dark:text-white">Frameworks and tools</h3>
+      <div class="mt-4 flex flex-wrap gap-2 text-sm">
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Spring Boot</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">React</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Node.js</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Git</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Docker</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">GitHub Actions</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">k6</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Grafana</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">PromQL</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Postman</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Swagger</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Linux/Bash</span>
+      </div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+      <h3 class="font-semibold text-slate-900 dark:text-white">Cloud and messaging</h3>
+      <div class="mt-4 flex flex-wrap gap-2 text-sm">
+        <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">AWS (S3)</span>
+        <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">Kafka</span>
+        <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">WebSockets</span>
+        <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">MongoDB</span>
+      </div>
+      <h3 class="mt-7 font-semibold text-slate-900 dark:text-white">Architecture and fundamentals</h3>
+      <div class="mt-4 flex flex-wrap gap-2 text-sm">
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">REST APIs</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">gRPC</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Microservices</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">System Design</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">OOP</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">LLD</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Data Structures and Algorithms</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Operating Systems</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+  <div class="max-w-6xl mx-auto px-5">
+    <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Education</p>
+    <h2 class="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Academics</h2>
+    <div class="mt-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-7 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Indian Institute of Technology, Kharagpur</h3>
+        <p class="mt-1 text-slate-600 dark:text-slate-400">B.Tech., Electronics and Electrical Communication Engineering</p>
+      </div>
+      <div class="text-right">
+        <p class="text-sm text-slate-500">2020 to 2024</p>
+        <p class="text-lg font-bold text-indigo-600 dark:text-indigo-400">CGPA 7.97/10</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" class="py-20 max-w-6xl mx-auto px-5">
+  <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Achievements</p>
+  <h2 class="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Recognition and competitive programming</h2>
+  <div class="mt-10 grid md:grid-cols-2 gap-5">
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+      <h3 class="font-semibold text-slate-900 dark:text-white">Samsung R&amp;D Institute Spot Award</h3>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">For exceptional performance and cross-functional collaboration.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+      <h3 class="font-semibold text-slate-900 dark:text-white">Bronze medal, Inter-hall Open Software competition</h3>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Team of 14+ members.</p>
+    </div>
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+      <h3 class="font-semibold text-slate-900 dark:text-white">LeetCode</h3>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Contest rating 1,734, peak 1788, 19 contests.</p>
+      <a href="https://leetcode.com/u/ngvvriCud0/" target="_blank" rel="noopener" class="mt-3 inline-block text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">View profile &rarr;</a>
+    </div>
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+      <h3 class="font-semibold text-slate-900 dark:text-white">Codeforces</h3>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Expert rank, peak rating 1695.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20">
+  <div class="max-w-4xl mx-auto px-5 text-center">
+    <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Contact</p>
+    <h2 class="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Let's talk</h2>
+    <p class="mt-4 text-slate-600 dark:text-slate-400">I'm looking for SDE I and SDE II roles in backend, platform, and cloud engineering.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="mailto:gaurvb123@gmail.com" class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold shadow-lg shadow-indigo-600/25 hover:bg-indigo-500">gaurvb123@gmail.com</a>
+      <a href="tel:+916367520415" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold hover:border-indigo-500">+91 6367520415</a>
+    </div>
+    <p class="mt-6 text-sm text-slate-500">Noida, India</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-sm text-slate-500">
+  &copy; <span x-data x-text="new Date().getFullYear()"></span> Vaibhav Gaur
+</footer>
+
+</body>
+</html>
