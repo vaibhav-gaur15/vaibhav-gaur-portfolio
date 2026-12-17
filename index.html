@@ -161,6 +161,61 @@
     <div class="mt-12 grid md:grid-cols-2 gap-6">
       <article class="group flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-7 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 transition">
         <div class="flex items-start justify-between gap-4">
+          <div class="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 mb-5"></div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">CI-tested</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Payments Service</h3>
+        <p class="mt-1 text-sm text-slate-500">A payment API that stays correct when the network, the processor or a server fails</p>
+        <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 list-disc pl-5">
+          <li>Idempotency-Key on every write, claimed with one insert-on-conflict: retried requests get the original answer and the card is never charged twice.</li>
+          <li>Refunds reserved with one conditional UPDATE, so 20 concurrent refunds can never exceed the charge; timeouts retried with jittered backoff, unknown outcomes settled by a reconciler.</li>
+          <li>Transactional outbox to SNS FIFO (ordered per merchant), SQS FIFO consumers with dead-letter queues, history in Cassandra / Amazon Keyspaces; OAuth 2.0 client credentials and GraphQL.</li>
+          <li>Terraform for ECS Fargate, RDS PostgreSQL, SNS/SQS, Keyspaces and Cognito; design notes and a runbook.</li>
+        </ul>
+        <p class="mt-4 text-sm font-semibold text-slate-900 dark:text-white">CI load test with injected processor faults: 12,839 requests, 0% errors, 865 retried keys with 0 mismatches, and our books matched the processor's and the Cassandra history exactly.</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Java 17</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Spring Boot 4</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">PostgreSQL</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">SQS / SNS</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Cassandra</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">GraphQL</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">OAuth 2.0</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Terraform</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">AWS ECS</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Testcontainers</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">k6</span>
+        </div>
+        <a href="https://github.com/vaibhav-gaur15/payments-service" target="_blank" rel="noopener" class="mt-auto pt-6 inline-block text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">View code on GitHub &rarr;</a>
+      </article>
+      <article class="group flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-7 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 transition">
+        <div class="flex items-start justify-between gap-4">
+          <div class="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 mb-5"></div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">CI-tested</span>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Broker Order Management System</h3>
+        <p class="mt-1 text-sm text-slate-500">Order placement and settlement for a stock-trading app, against an exchange that misbehaves on purpose</p>
+        <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400 list-disc pl-5">
+          <li>Cash and shares blocked with conditional updates before an order leaves, so concurrent orders can never spend the same rupee or share twice; a double-entry journal backs every balance.</li>
+          <li>Orders reach the exchange through a transactional outbox on Kafka; fills, cancels and rejects come back as events applied exactly once (processed-event table), in order per order key.</li>
+          <li>Transient failures retried with backoff for as long as it takes; impossible events go to a dead-letter topic. Seven ledger invariants are checked after every CI load test.</li>
+          <li>Found through its own load test: a consumer that started first left Kafka topics with one partition; fixed by declaring every topic in both services.</li>
+        </ul>
+        <p class="mt-4 text-sm font-semibold text-slate-900 dark:text-white">CI load test: 12,657 requests at 207/s, order placement p95 17 ms, 0% errors; 7,225 orders all acknowledged, 1,101 duplicate exchange events skipped, all 7 ledger invariants held.</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Java 17</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Spring Boot 4</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Kafka</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">PostgreSQL</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Testcontainers</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">k6</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Prometheus</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Docker</span>
+        </div>
+        <a href="https://github.com/vaibhav-gaur15/broker-oms" target="_blank" rel="noopener" class="mt-auto pt-6 inline-block text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">View code on GitHub &rarr;</a>
+      </article>
+      <article class="group flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-7 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 transition">
+        <div class="flex items-start justify-between gap-4">
           <div class="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 mb-5"></div>
           <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-1 rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">CI-tested</span>
         </div>
@@ -280,16 +335,20 @@
     <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
       <h3 class="font-semibold text-slate-900 dark:text-white">Cloud and messaging</h3>
       <div class="mt-4 flex flex-wrap gap-2 text-sm">
-        <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">AWS (S3)</span>
+        <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">AWS (S3, SQS, SNS)</span>
+        <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">Terraform</span>
         <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">Kafka</span>
         <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">WebSockets</span>
         <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">MongoDB</span>
         <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">PostgreSQL</span>
         <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">Redis</span>
+        <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">Cassandra</span>
       </div>
       <h3 class="mt-7 font-semibold text-slate-900 dark:text-white">Architecture and fundamentals</h3>
       <div class="mt-4 flex flex-wrap gap-2 text-sm">
         <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">REST APIs</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">GraphQL</span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">OAuth 2.0 / JWT</span>
         <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">gRPC</span>
         <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">Microservices</span>
         <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800">System Design</span>
